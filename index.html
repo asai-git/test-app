@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#4f6df5">
+  <title>ToDoリスト</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>ToDoリスト</h1>
+      <p class="summary" id="summary" aria-live="polite"></p>
+    </header>
+
+    <form class="add-form" id="add-form" autocomplete="off">
+      <label for="new-task" class="visually-hidden">新しいタスク</label>
+      <input type="text" id="new-task" placeholder="新しいタスクを入力" maxlength="200" required>
+      <button type="submit" class="btn btn-primary">追加</button>
+    </form>
+
+    <nav class="filters" aria-label="表示切り替え">
+      <button type="button" class="filter is-active" data-filter="all">すべて</button>
+      <button type="button" class="filter" data-filter="active">未完了</button>
+      <button type="button" class="filter" data-filter="done">完了</button>
+    </nav>
+
+    <ul class="task-list" id="task-list"></ul>
+    <p class="empty" id="empty">タスクはありません</p>
+
+    <footer class="app-footer">
+      <button type="button" class="btn btn-link" id="clear-done">完了したタスクを削除</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
